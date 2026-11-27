@@ -1,0 +1,12 @@
+# Your voices, recordings and settings
+/data/
+/config.json
+.env
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+
+# Build output
+/voice-studio

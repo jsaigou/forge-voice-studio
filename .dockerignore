@@ -1,0 +1,10 @@
+.git
+data
+.env
+config.json
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+/voice-studio

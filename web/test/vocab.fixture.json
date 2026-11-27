@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "span_scale": 1.5,
+  "max_overlapping_emotions": 2,
+  "tags": [
+    { "name": "happy", "label": "Happy", "group": "emotion", "scope": "span", "default": 3.0, "ceiling": 4.5, "provisional": true },
+    { "name": "sad", "label": "Sad", "group": "emotion", "scope": "span", "default": 3.0, "ceiling": 4.5, "provisional": true },
+    { "name": "angry", "label": "Angry", "group": "emotion", "scope": "span", "default": 3.0, "ceiling": 4.5, "provisional": true },
+    { "name": "fearful", "label": "Fearful, afraid", "group": "emotion", "scope": "span", "default": 3.0, "ceiling": 4.5, "provisional": true },
+    { "name": "valence", "label": "Valence (positive / negative)", "group": "mood", "scope": "span", "default": 3.0, "ceiling": 4.0, "bipolar": true },
+    { "name": "arousal", "label": "Arousal (energetic / subdued)", "group": "mood", "scope": "span", "default": 3.0, "ceiling": 4.0, "bipolar": true },
+    { "name": "whisper", "label": "Whisper", "group": "delivery", "scope": "span", "default": 1.5, "ceiling": 2.0, "bipolar": false },
+    { "name": "loud", "label": "Loud, projected", "group": "delivery", "scope": "span", "default": 1.0, "ceiling": 1.5, "bipolar": false },
+    { "name": "lively", "label": "Lively (negative: flat)", "group": "delivery", "scope": "span", "default": 4.0, "ceiling": 8.0, "bipolar": true },
+    { "name": "em", "label": "Emphasis on a word", "group": "delivery", "scope": "span", "default": 4.0, "ceiling": 6.0 },
+    { "name": "excited", "label": "Excited", "group": "style", "scope": "span", "default": 1.0, "ceiling": 1.5, "provisional": true },
+    { "name": "age", "label": "Age (younger / older)", "group": "line", "scope": "line", "default": 1.0, "ceiling": 1.5, "bipolar": true, "requires": "embedding" }
+  ]
+}

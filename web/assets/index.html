@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0514">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3effc">
+  <title>Voice Studio</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="stripes" aria-hidden="true">
+    <div class="stripe-layer l1"></div>
+    <div class="stripe-layer l2"></div>
+    <div class="stripe-layer l3"></div>
+  </div>
+  <div class="app">
+    <header>
+      <div class="brand">Voice Studio<span class="dot">.</span></div>
+        <div class="header-actions">
+          <span class="node-pill" id="node-pill" hidden><span class="dot"></span><span id="node-pill-text">—</span></span>
+          <button class="btn btn-ghost btn-sm" id="theme-btn" type="button" title="Toggle light / dark" aria-label="Toggle light / dark theme">◐</button>
+          <button class="btn btn-ghost btn-sm" id="setup-btn" type="button">Setup</button>
+          <button class="btn btn-ghost btn-sm" id="help-btn" type="button">Help</button>
+        </div>
+    </header>
+
+    <div id="banner-host" role="status" aria-live="polite"></div>
+
+    <main>
+      <div id="lobby">
+      <div id="readiness-host"></div>
+      <section class="section panel studio">
+        <div class="studio-voices">
+        <div class="section-head">
+          <h2>Voices</h2>
+          <span class="voice-count mono" id="voice-count"></span>
+        </div>
+        <div class="voice-toolbar">
+          <div class="voice-search">
+            <input type="text" id="voice-search" placeholder="Search by name or id…" autocomplete="off" aria-label="Search voices by name or id">
+          </div>
+          <div class="tier-chips" id="tier-chips" role="group" aria-label="Filter by tier">
+            <button type="button" class="chip active" data-tier="all">All</button>
+            <button type="button" class="chip" data-tier="fast"><span class="chip-dot fast"></span>Fast</button>
+            <button type="button" class="chip" data-tier="premium"><span class="chip-dot premium"></span>Premium</button>
+            <button type="button" class="chip" data-tier="starred"><span class="chip-dot starred"></span>Starred</button>
+          </div>
+          <select id="voice-sort" class="sort-select" title="Sort voices">
+            <option value="name">Sort: Name</option>
+            <option value="type">Sort: Type</option>
+            <option value="language">Sort: Language</option>
+            <option value="starred">Sort: Starred</option>
+          </select>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" id="describe-btn" type="button">+ Describe</button>
+            <button class="btn btn-ghost btn-sm" id="clone-btn" type="button">+ Clone</button>
+          </div>
+        </div>
+        <p class="gate-note" id="create-note" hidden></p>
+        <div class="voice-grid" id="voice-grid" role="listbox" aria-label="Voices: choose one to generate with"></div>
+        <details class="prefix-key">
+          <summary>What do the Kokoro voice IDs mean?</summary>
+          <p>Fast-tier (Kokoro) voices use a two-letter ID: the first letter is the
+            locale, the second is the gender. Hover any ID badge for its meaning.</p>
+          <ul>
+            <li><b>Locale</b> — a American · b British · e Spanish · f French · h Hindi · i Italian · j Japanese · p Portuguese · z Chinese</li>
+            <li><b>Gender</b> — f Female · m Male</li>
+          </ul>
+          <p class="example">e.g. <code>af_heart</code> = American English, Female · <code>bm_george</code> = British English, Male</p>
+        </details>
+        </div>
+
+        <div class="studio-generate">
+          <div class="panel-title">Generate</div>
+          <div class="selected-voice" id="selected-voice">
+            <div class="sv-text">
+              <div class="sv-label">Voice</div>
+              <div class="sv-name" id="sv-name">Choose a voice</div>
+              <div class="sv-meta mono" id="sv-meta"></div>
+            </div>
+            <button class="btn-icon" id="voice-preview-btn" type="button" title="Preview voice" aria-label="Preview voice" disabled>▶</button>
+          </div>
+          <!-- State holder only: the Voices list picks the voice, and direction.js / style.js read this value and listen for its change event. -->
+          <select id="gen-voice" hidden aria-hidden="true" tabindex="-1"></select>
+          <textarea id="gen-text" placeholder="Type or paste text to speak…" maxlength="8000" aria-label="Text to speak"></textarea>
+          <div class="row">
+            <div>
+              <label for="gen-format">Format</label>
+              <select id="gen-format">
+                <option value="mp3">MP3</option>
+                <option value="wav">WAV</option>
+              </select>
+            </div>
+            <div>
+              <label for="gen-node">Node</label>
+              <select id="gen-node"></select>
+            </div>
+          </div>
+          <div class="speed-row" id="speed-row" hidden>
+            <label for="gen-speed">Speed</label>
+            <input type="range" id="gen-speed" min="0.5" max="2" step="0.05" value="1" aria-describedby="gen-speed-note">
+            <output id="gen-speed-out" for="gen-speed">1.00×</output>
+            <button class="btn btn-ghost btn-sm" id="gen-speed-reset" type="button">Reset</button>
+            <span class="sub" id="gen-speed-note">Fast voices only. 1.00× is the voice's natural pace.</span>
+          </div>
+          <div class="generate-row">
+            <div class="spacer"></div>
+            <button class="btn btn-primary" id="generate-btn" type="button">Generate</button>
+          </div>
+          <p class="gate-note" id="gen-note" hidden></p>
+          <div class="results">
+            <div class="panel-title">Latest clips</div>
+            <div class="job-strip" id="job-strip" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>Projects</h2></div>
+        <div id="projects-list"></div>
+      </section>
+      </div>
+
+      <div id="timeline-surface" hidden>
+      <div class="timeline-header">
+        <button class="btn btn-ghost btn-sm" id="back-to-lobby" type="button">← Voices</button>
+        <h2 class="timeline-title" id="timeline-title">Project</h2>
+        <button class="btn btn-primary btn-sm" id="render-btn" type="button" title="Render to a single audio file">Render</button>
+      </div>
+      <div class="waveform-section">
+        <div class="waveform-label mono">Waveform</div>
+        <div class="waveform-wrap" id="waveform-wrap">
+          <canvas id="waveform-canvas" tabindex="0" role="img" aria-label="Waveform of the project audio — the aligned text below is the text alternative"></canvas>
+          <div class="playhead" id="playhead" hidden></div>
+        </div>
+      </div>
+      <div class="transport">
+        <button class="btn-icon" id="play-btn" type="button" title="Play / Pause (space)" aria-label="Play">▶</button>
+        <span class="mono playhead-pos" id="playhead-pos">00:00.0 / 00:00.0</span>
+        <div class="transport-spacer"></div>
+        <button class="btn btn-ghost btn-sm" id="cut-btn" type="button" title="Cut at playhead (c)">✂ Cut</button>
+        <button class="btn btn-ghost btn-sm" id="gap-btn" type="button" title="Add gap (g)">⏭ Gap</button>
+        <button class="btn btn-ghost btn-sm" id="snap-btn" type="button" title="Snap to word boundaries">Snap</button>
+        <button class="btn btn-coral btn-sm" id="delete-btn" type="button" title="Delete clip (Delete)">Delete</button>
+      </div>
+      <div class="aligned-text-section">
+        <div class="waveform-label mono">Aligned text</div>
+        <p class="gate-note" id="timing-note" hidden>Word timing is estimated: no aligner is set up, so highlighted words and word cuts are approximate.</p>
+        <div class="aligned-text" id="aligned-text"></div>
+      </div>
+      <div class="clips-section">
+        <div class="waveform-label mono">Clips</div>
+        <div class="clips-track" id="clips-track"></div>
+      </div>
+    </div>
+    </main>
+  </div>
+
+  <div id="modal-host"></div>
+  <script src="/app.js" defer></script>
+  <script src="/readiness.js" defer></script>
+  <script src="/stars.js" defer></script>
+  <script src="/samples.js" defer></script>
+  <script src="/setup.js" defer></script>
+  <script src="/record.js" defer></script>
+  <script src="/batch.js" defer></script>
+  <script src="/style.js" defer></script>
+  <script src="/direction-model.js" defer></script>
+  <script src="/direction.js" defer></script>
+  <script src="/timeline.js" defer></script>
+</body>
+</html>

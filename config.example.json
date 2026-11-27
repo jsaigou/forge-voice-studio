@@ -1,0 +1,15 @@
+{
+  "listen_addr": "127.0.0.1:8090",
+  "data_dir": "./data",
+  "provider": "qwen",
+  "default_node": "default",
+  "nodes": [
+    {
+      "name": "default",
+      "url": "http://127.0.0.1:8082",
+      "token": "set-me",
+      "timeout_s": 1800
+    }
+  ],
+  "allowed_hosts": []
+}

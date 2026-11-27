@@ -1,0 +1,20 @@
+services:
+  voice-studio:
+    build: .
+    container_name: voice-studio
+    restart: unless-stopped
+    # Voice Studio has no login: it is published to this machine only. Read "Who can use it" in the README before changing this.
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./data:/data
+    environment:
+      # Leave VOICE_STUDIO_NODE_URL empty to enter the speech server in the app instead.
+      - VOICE_STUDIO_NODE_NAME=${VOICE_STUDIO_NODE_NAME:-default}
+      - VOICE_STUDIO_NODE_URL=${VOICE_STUDIO_NODE_URL:-}
+      - VOICE_STUDIO_NODE_TOKEN=${VOICE_STUDIO_NODE_TOKEN:-}
+      - VOICE_STUDIO_ALIGNER_URL=${VOICE_STUDIO_ALIGNER_URL:-}
+      - VOICE_STUDIO_FORGE_URL=${VOICE_STUDIO_FORGE_URL:-}
+      - VOICE_STUDIO_ALLOWED_HOSTS=${VOICE_STUDIO_ALLOWED_HOSTS:-}
+      - VOICE_STUDIO_LISTEN=:8090
+      - VOICE_STUDIO_DATA_DIR=/data
