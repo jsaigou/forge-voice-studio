@@ -29,6 +29,7 @@ type Config struct {
 	Nodes        []Node   `json:"nodes"`
 	DefaultNode  string   `json:"default_node"`
 	AlignerURL   string   `json:"aligner_url"`
+	AlignerModel string   `json:"aligner_model,omitempty"`
 	ForgeURL     string   `json:"forge_url,omitempty"`
 	AllowedHosts []string `json:"allowed_hosts,omitempty"`
 	Dev          bool     `json:"dev"`
@@ -157,6 +158,7 @@ func applyEnv(c *Config) {
 	set(&c.Provider, "VOICE_STUDIO_PROVIDER")
 	set(&c.ForgeURL, "VOICE_STUDIO_FORGE_URL")
 	set(&c.AlignerURL, "VOICE_STUDIO_ALIGNER_URL")
+	set(&c.AlignerModel, "VOICE_STUDIO_ALIGNER_MODEL")
 	if v := os.Getenv("VOICE_STUDIO_DEV"); v != "" {
 		c.Dev, _ = strconv.ParseBool(v)
 	}
