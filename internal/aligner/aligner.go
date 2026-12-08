@@ -20,6 +20,7 @@ import (
 )
 
 type Aligner struct {
+	Model    string
 	url      string
 	hc       *http.Client
 	cacheDir string
@@ -129,11 +130,15 @@ func (a *Aligner) remoteAlign(ctx context.Context, audioPath, text string) ([]pr
 	mime := http.DetectContentType(b)
 	dataURL := "data:" + mime + ";base64," + base64.StdEncoding.EncodeToString(b)
 
-	body, err := json.Marshal(map[string]string{
+	fields := map[string]string{
 		"audio":    dataURL,
 		"text":     text,
 		"language": "English",
-	})
+	}
+	if a.Model != "" {
+		fields["model"] = a.Model
+	}
+	body, err := json.Marshal(fields)
 	if err != nil {
 		return nil, err
 	}

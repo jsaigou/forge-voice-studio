@@ -57,6 +57,7 @@ Settings come from, later ones winning: defaults, an optional `-config` file (se
 | `VOICE_STUDIO_NODE_NAME` | Its name (default `default`). Each voice records under this name where it was sent |
 | `VOICE_STUDIO_ALLOWED_HOSTS` | Host names the app is opened under, besides localhost and IP addresses |
 | `VOICE_STUDIO_ALIGNER_URL` | Optional word-timing service for the timeline. Without one, word timing is estimated |
+| `VOICE_STUDIO_ALIGNER_MODEL` | Engine named in each timing request, for a router that picks one by name |
 | `VOICE_STUDIO_FORGE_URL` | Link to your Forge, where speech engines are set up |
 | `VOICE_STUDIO_LISTEN`, `VOICE_STUDIO_DATA_DIR`, `VOICE_STUDIO_PROVIDER` | Listen address, data directory, `qwen` (the test stand-in needs `-dev`) |
 

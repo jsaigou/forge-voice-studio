@@ -80,6 +80,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("aligner: %v", err)
 	}
+	al.Model = cfg.AlignerModel
 
 	rp := render.NewProcessor(cfg.DataDir)
 
